@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123936">
+  <meta name="description" content="Самостоятельные маршруты, бюджет и подготовка к поездке в планировщике «Летим без виз».">
+  <title>Летим без виз · Планировщик поездок</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a href="#top" class="brand" aria-label="Летим без виз — к началу"><img src="./assets/mark.svg" width="37" height="37" alt=""><span>Летим без виз<small>ПЛАНИРОВЩИК ПОЕЗДОК</small></span></a>
+      <nav class="mast-nav" aria-label="Основная навигация">
+        <a href="#workspace" data-jump="planner">Планировщик</a><a href="#examples">Готовые маршруты</a>
+      </nav>
+      <button class="button header-button" type="button" data-jump="drafts"><span data-icon="bookmark"></span> Черновики <span id="draft-count" class="count" hidden>0</span></button>
+    </div>
+  </header>
+  <main class="wrap" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="./assets/venice-hero.webp" alt="Иллюстрация Венеции с видом на Гранд-канал" fetchpriority="high">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="gold-line"></span> МАРШРУТЫ ДЛЯ САМОСТОЯТЕЛЬНЫХ ПОЕЗДОК</div>
+        <h1 id="hero-title">Путешествие<br>по вашему плану</h1>
+        <p>Соберите города в один маршрут, оцените расходы и проверьте документы перед вылетом.</p>
+        <a class="button gold-button" href="#workspace" data-jump="planner">Собрать маршрут <span data-icon="arrow"></span></a>
+      </div>
+      <div class="hero-caption"><span data-icon="pin"></span> ВЕНЕЦИЯ, ИТАЛИЯ</div>
+    </section>
+    <section id="workspace" class="workspace" aria-labelledby="workspace-title">
+      <div class="section-heading">
+        <div><div class="eyebrow section-kicker">01 / ВАША ПОЕЗДКА</div><h2 id="workspace-title">Планировщик маршрута</h2></div>
+        <button class="button ghost-button" data-action="new"><span data-icon="plus"></span> Новый маршрут</button>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Разделы планировщика">
+        <button id="tab-planner" role="tab" type="button" data-tab="planner" aria-selected="true"><span data-icon="route"></span> Маршрут</button>
+        <button id="tab-compare" role="tab" type="button" data-tab="compare" aria-selected="false" tabindex="-1"><span data-icon="compare"></span> Сравнение</button>
+        <button id="tab-drafts" role="tab" type="button" data-tab="drafts" aria-selected="false" tabindex="-1"><span data-icon="bookmark"></span> Черновики</button>
+        <button id="tab-checklist" role="tab" type="button" data-tab="checklist" aria-selected="false" tabindex="-1"><span data-icon="checklist"></span> Чек-лист</button>
+        <button id="tab-entry" role="tab" type="button" data-tab="entry" aria-selected="false" tabindex="-1"><span data-icon="passport"></span> Правила въезда</button>
+      </div>
+      <div id="panel" role="tabpanel" aria-labelledby="tab-planner"></div>
+    </section>
+    <section id="examples" class="examples" aria-labelledby="examples-title">
+      <div class="section-heading">
+        <div><div class="eyebrow section-kicker">02 / ИДЕИ ДЛЯ ПОЕЗДКИ</div><h2 id="examples-title">Готовые маршруты</h2><p>Откройте любой пример и подстройте его под свои даты, бюджет и темп. Изображения направлений — иллюстрации.</p></div>
+      </div>
+      <div id="example-cards" class="example-grid"></div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><a href="#top" class="brand"><img src="./assets/mark.svg" width="34" height="34" alt=""><span>Летим без виз</span></a><span>Планировщик самостоятельных путешествий</span><a href="#top">Наверх ↑</a></div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="confirm-dialog"><form method="dialog"><h3 id="dialog-title"></h3><p id="dialog-copy"></p><div class="dialog-actions"><button class="button ghost-button" value="cancel" autofocus>Отмена</button><button id="dialog-ok" class="button primary-button" value="confirm">Продолжить</button></div></form></dialog>
+</body>
+</html>
