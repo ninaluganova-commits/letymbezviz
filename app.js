@@ -247,7 +247,22 @@ function entryPanel() {
   </section>`;
 }
 
-const renderers = { planner, compare, drafts, checklist: checklistPanel, entry: entryPanel };
+function consultantPanel() {
+  return `<section class="wide-panel">
+    ${heading('', 'Связаться с консультантом', 'Выберите удобный мессенджер, чтобы обсудить поездку.')}
+    <div class="empty-state">
+      ${icon('people', 28)}
+      <h4>Поможем спланировать путешествие</h4>
+      <p>Расскажите о направлении, датах и ваших пожеланиях.</p>
+      <div class="dialog-actions">
+        <a class="button primary-button" href="https://max.ru/channel_letym" target="_blank" rel="noopener noreferrer" aria-label="Открыть MAX в новой вкладке">MAX ${icon('external', 16)}</a>
+        <a class="button primary-button" href="https://t.me/chatletym" target="_blank" rel="noopener noreferrer" aria-label="Открыть Telegram в новой вкладке">Telegram ${icon('external', 16)}</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+const renderers = { planner, compare, drafts, checklist: checklistPanel, entry: entryPanel, consultant: consultantPanel };
 
 function render() {
   panel.innerHTML = renderers[activeTab]();
